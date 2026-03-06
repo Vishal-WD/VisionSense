@@ -1,0 +1,54 @@
+<div class="animate-fade-in">
+    <div class="flex items-center justify-between mb-8">
+      <div>
+        <h1 class="text-3xl font-bold tracking-tight text-white flex items-center gap-3">
+          <span class="w-2 h-8 bg-orient-orange rounded-full"></span>
+          Live Showroom Feed
+        </h1>
+        <p class="text-gray-400 mt-1">Real-time YOLOv11 Computer Vision Analysis</p>
+      </div>
+  
+      <!-- Connection Status indicator -->
+      <div class="flex items-center gap-2 px-4 py-2 rounded-full glass-panel" [ngClass]="{'border-green-500/30 text-green-400': isConnected, 'border-red-500/30 text-red-400': !isConnected}">
+        <span class="relative flex h-3 w-3">
+            @if(isConnected) {
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
+            } @else {
+                <span class="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span>
+            }
+        </span>
+        <span class="text-sm font-medium">{{ isConnected ? 'Engine Connected' : 'Engine Disconnected' }}</span>
+      </div>
+    </div>
+  
+    <!-- Video Player Feed -->
+    <div class="w-full aspect-video glass-panel overflow-hidden relative group shadow-2xl shadow-black/50">
+      
+      @if(!isConnected && !latestFrame) {
+        <div class="absolute inset-0 flex flex-col items-center justify-center bg-black/80 backdrop-blur-sm z-10">
+            <!-- Loading Spinner -->
+            <div class="w-12 h-12 border-4 border-orient-orange/30 border-t-orient-orange rounded-full animate-spin mb-4"></div>
+            <p class="text-gray-300 font-medium tracking-wide">Connecting to VisionSense CV Engine...</p>
+            <p class="text-gray-500 text-sm mt-2">Ensure FastAPI Backend WebSocket is running on port 8000.</p>
+        </div>
+      }
+  
+      <!-- The Base64 Image rendered as a feed -->
+      <img 
+        #videoPlayer
+        [src]="'data:image/jpeg;base64,' + latestFrame" 
+        class="w-full h-full object-contain bg-black"
+        alt="Live CCTV Feed"
+        [hidden]="!latestFrame"
+      />
+  
+      <!-- Overlay Analytics (Optional floating metrics over video) -->
+      @if(isConnected) {
+        <div class="absolute top-4 left-4 glass-panel px-4 py-2 border-none bg-black/50 pointer-events-none">
+          <p class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-1">Active Model</p>
+          <p class="text-sm text-orient-orange font-mono">YOLOv11 Nano + ByteTrack</p>
+        </div>
+      }
+    </div>
+</div>
