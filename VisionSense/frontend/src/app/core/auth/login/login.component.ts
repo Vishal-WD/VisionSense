@@ -3,11 +3,12 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { Auth, signInWithEmailAndPassword, signInAnonymously } from '@angular/fire/auth';
+import { TileBackgroundComponent } from '../../../shared/tile-background/tile-background.component';
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, TileBackgroundComponent],
   templateUrl: './login.component.html',
 })
 export class LoginComponent {

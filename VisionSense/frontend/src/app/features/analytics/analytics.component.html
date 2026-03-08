@@ -1,59 +1,119 @@
-<div class="animate-fade-in w-full">
-    <div class="mb-10">
-      <h1 class="text-3xl font-bold tracking-tight text-white flex items-center gap-3">
-        <span class="w-2 h-8 bg-blue-500 rounded-full"></span>
-        Showroom Analytics
-      </h1>
-      <p class="text-gray-400 mt-1">Review Orientbell footfall data & section popularity.</p>
+<div class="space-y-10 animate-fade-in pb-12 p-2">
+    <div class="flex items-center justify-between">
+        <div>
+            <h1 class="text-4xl font-extrabold tracking-tight text-slate-900">Analytics Suite</h1>
+            <p class="text-slate-500 font-medium mt-1">Advanced behavioral processing and spatial trends</p>
+        </div>
+        <div class="flex items-center gap-3">
+             <div class="px-5 py-2.5 bg-white border border-slate-200 rounded-2xl flex items-center gap-3 shadow-sm hover:shadow-md transition-shadow cursor-default">
+                <span class="w-1.5 h-1.5 rounded-full bg-orient-green"></span>
+                <span class="text-[10px] font-black uppercase tracking-[0.2em] text-slate-600">Model: YOLO-v11-Insight</span>
+            </div>
+        </div>
     </div>
-  
-    <!-- Key Performance Indicators -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
-      <div class="glass-panel p-6 flex flex-col relative overflow-hidden group">
-        <div class="absolute -right-4 -top-4 w-24 h-24 bg-orient-orange/20 rounded-full blur-2xl group-hover:bg-orient-orange/40 transition-colors"></div>
-        <span class="text-gray-400 text-sm font-semibold uppercase tracking-wider mb-2">Total Visitors Tracked</span>
-        <span class="text-4xl font-bold text-white">{{summary.total_visitors}}</span>
-        <span class="text-green-400 text-xs mt-2 relative z-10 font-medium">Lifetime History</span>
-      </div>
-  
-      <div class="glass-panel p-6 flex flex-col relative overflow-hidden group">
-        <div class="absolute -right-4 -top-4 w-24 h-24 bg-blue-500/20 rounded-full blur-2xl group-hover:bg-blue-500/40 transition-colors"></div>
-        <span class="text-gray-400 text-sm font-semibold uppercase tracking-wider mb-2">Average Dwell Time</span>
-        <span class="text-4xl font-bold text-white">{{summary.average_dwell_time_seconds | number:'1.0-0'}}s</span>
-        <span class="text-gray-500 text-xs mt-2 relative z-10 font-medium">Across all monitored zones</span>
-      </div>
+
+    <!-- Quick Stats Row -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div class="glass-panel p-8 hover:translate-y-[-4px] transition-all duration-300">
+            <div class="flex items-center justify-between mb-6">
+                <div class="w-12 h-12 rounded-xl bg-orange-50 flex items-center justify-center text-orient-yellow border border-orange-100">
+                    <svg xmlns="http://www.w3.org/http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </div>
+                <div class="flex flex-col items-end">
+                    <span class="text-[10px] font-black text-green-600 bg-green-50 px-2 py-0.5 rounded-full">+12.5%</span>
+                    <p class="text-[9px] text-slate-400 uppercase tracking-widest font-black mt-1">Growth</p>
+                </div>
+            </div>
+            <p class="text-[10px] text-slate-500 uppercase tracking-[0.2em] font-black">Total Visitors</p>
+            <h3 class="text-4xl font-black text-slate-900 mt-2">{{ summary.total_visitors | number }}</h3>
+        </div>
+
+        <div class="glass-panel p-8 hover:translate-y-[-4px] transition-all duration-300 border-l-[6px] border-l-purple-500">
+            <div class="flex items-center justify-between mb-6">
+                <div class="w-12 h-12 rounded-xl bg-purple-50 flex items-center justify-center text-purple-600 border border-purple-100">
+                    <svg xmlns="http://www.w3.org/http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                </div>
+                <div class="flex flex-col items-end">
+                    <span class="text-[10px] font-black text-purple-600 bg-purple-50 px-2 py-0.5 rounded-full">Active</span>
+                </div>
+            </div>
+            <p class="text-[10px] text-slate-500 uppercase tracking-[0.2em] font-black">Current Load</p>
+            <h3 class="text-4xl font-black text-slate-900 mt-2">{{ summary.active_now }}</h3>
+            <div class="mt-4 w-full bg-slate-100 h-1.5 rounded-full overflow-hidden shadow-inner">
+                <div class="bg-purple-500 h-full transition-all duration-1000" [style.width.%]="(summary.active_now / 20) * 100"></div>
+            </div>
+        </div>
+
+        <div class="glass-panel p-8 hover:translate-y-[-4px] transition-all duration-300">
+            <div class="flex items-center justify-between mb-6">
+                <div class="w-12 h-12 rounded-xl bg-blue-50 flex items-center justify-center text-blue-600 border border-blue-100">
+                    <svg xmlns="http://www.w3.org/http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </div>
+                <span class="text-[10px] font-black text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full">Precise</span>
+            </div>
+            <p class="text-[10px] text-slate-500 uppercase tracking-[0.2em] font-black">Engagement</p>
+            <h3 class="text-4xl font-black text-slate-900 mt-2">{{ summary.avg_dwell }}</h3>
+        </div>
+
+        <div class="glass-panel p-8 hover:translate-y-[-4px] transition-all duration-300">
+            <div class="flex items-center justify-between mb-6">
+                <div class="w-12 h-12 rounded-xl bg-orient-green/10 flex items-center justify-center text-orient-green border border-green-100">
+                    <svg xmlns="http://www.w3.org/http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 22h2"/><path d="M21 15.34V10a1 1 0 0 0-.447-.894l-5.132-3.42a1 1 0 0 0-1.114 0l-5.132 3.42a1 1 0 0 0-.447.894v5.34"/><path d="M3 22h14"/><path d="M3 6V3a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v3"/></svg>
+                </div>
+                <span class="text-[10px] font-black text-green-700 bg-green-50 px-2 py-0.5 rounded-full">Peak</span>
+            </div>
+            <p class="text-[10px] text-slate-500 uppercase tracking-[0.2em] font-black">Peak Traffic</p>
+            <h3 class="text-4xl font-black text-slate-900 mt-2">{{ summary.peak_hour }}</h3>
+        </div>
     </div>
-  
+
     <!-- Charts Section -->
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-      
-      <!-- Section Popularity (Left 2 Col) -->
-      <div class="lg:col-span-2 glass-panel p-6 shadow-2xl">
-        <h3 class="text-lg font-bold mb-6 text-gray-200">Section Popularity Index</h3>
-        <p class="text-sm text-gray-400 mb-6">Compares footfall traffic between Small Size Tiles and Large Format Slabs.</p>
-        
-        <div class="h-[300px]">
-          <canvas baseChart
-            [data]="barChartData"
-            [options]="barChartOptions"
-            [type]="barChartType">
-          </canvas>
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+        <!-- Visitor Traffic -->
+        <div class="glass-panel p-10 bg-white shadow-xl">
+            <div class="flex items-center justify-between mb-10">
+                <h3 class="text-2xl font-black text-slate-900 tracking-tight">Traffic Velocity</h3>
+                <div class="text-[9px] font-black uppercase tracking-widest text-slate-400">Time Interval: 24h</div>
+            </div>
+            <div class="h-[320px]">
+                <canvas baseChart 
+                    [data]="lineChartData" 
+                    [options]="lineChartOptions" 
+                    [type]="'line'">
+                </canvas>
+            </div>
         </div>
-      </div>
-  
-      <!-- Customer Interest (Right 1 Col) -->
-      <div class="glass-panel p-6 shadow-2xl">
-        <h3 class="text-lg font-bold mb-6 text-gray-200">Zone Interest Scores</h3>
-        <p class="text-sm text-gray-400 mb-6">Aggregated from DeepFace sentiment over 5s dwell.</p>
-        
-        <div class="h-[300px]">
-          <canvas baseChart
-            [data]="pieChartData"
-            [options]="pieChartOptions"
-            [type]="pieChartType">
-          </canvas>
+
+        <!-- Zone Distribution -->
+        <div class="glass-panel p-10 bg-white shadow-xl">
+             <div class="flex items-center justify-between mb-10">
+                <h3 class="text-2xl font-black text-slate-900 tracking-tight">Spatial Density</h3>
+                <div class="text-[9px] font-black uppercase tracking-widest text-slate-400">By Area Nodes</div>
+            </div>
+            <div class="h-[320px] flex items-center justify-center">
+                <canvas baseChart 
+                    [data]="pieChartData" 
+                    [options]="pieChartOptions" 
+                    [type]="'pie'">
+                </canvas>
+            </div>
         </div>
-      </div>
-  
+
+        <!-- Engagement Time -->
+        <div class="lg:col-span-2 glass-panel p-10 bg-white shadow-xl">
+             <div class="flex items-center justify-between mb-10">
+                <div>
+                    <h3 class="text-2xl font-black text-slate-900 tracking-tight">Engagement Resonance</h3>
+                    <p class="text-[10px] text-slate-400 font-bold uppercase tracking-widest mt-1">Average Dwell Time per Zonal Cluster (Seconds)</p>
+                </div>
+            </div>
+            <div class="h-[380px]">
+                <canvas baseChart 
+                    [data]="barChartData" 
+                    [options]="barChartOptions" 
+                    [type]="'bar'">
+                </canvas>
+            </div>
+        </div>
     </div>
-  </div>
+</div>

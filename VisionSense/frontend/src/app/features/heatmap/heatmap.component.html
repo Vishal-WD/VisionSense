@@ -1,0 +1,113 @@
+<div class="space-y-8 animate-fade-in p-2 pb-12">
+    <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div>
+            <h1 class="text-4xl font-extrabold tracking-tight text-slate-900">Showroom <span class="text-orient-yellow">Hotspots</span></h1>
+            <p class="text-slate-500 font-medium mt-1">Spatial intensity and real-time behavioral mapping</p>
+        </div>
+        <div class="flex items-center gap-6 p-5 glass-panel border-white/50 bg-white/80 shadow-md">
+            <div class="flex items-center gap-3 font-black text-[9px] uppercase tracking-widest text-slate-400">
+                <span class="w-3 h-3 rounded-full bg-blue-100 border border-blue-200"></span> 
+                Latent
+            </div>
+            <div class="flex items-center gap-3 font-black text-[9px] uppercase tracking-widest text-slate-400">
+                <span class="w-3 h-3 rounded-full bg-orient-yellow/30 border border-orient-yellow/50"></span> 
+                Fluid
+            </div>
+            <div class="flex items-center gap-3 font-black text-[9px] uppercase tracking-widest text-slate-400">
+                <span class="w-3 h-3 rounded-full bg-red-400 shadow-[0_0_12px_rgba(239,68,68,0.2)]"></span> 
+                Peak
+            </div>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+        
+        <!-- Architectural Floorplan Grid -->
+        <div class="lg:col-span-2 relative p-12 glass-panel bg-white shadow-2xl overflow-hidden group">
+            <!-- Architectural Background - Light Mode -->
+            <div class="absolute inset-0 opacity-[0.04] pointer-events-none" 
+                 style="background-image: 
+                    linear-gradient(#000 1px, transparent 1px),
+                    linear-gradient(90deg, #000 1px, transparent 1px);
+                 background-size: 50px 50px;"></div>
+            
+            <div class="relative z-10 grid grid-cols-3 gap-10 aspect-[16/10]">
+                <div *ngFor="let zone of zones" 
+                     (mouseenter)="selectedZone = zone"
+                     class="relative flex flex-col items-center justify-center rounded-[32px] border border-slate-100 hover:border-orient-yellow hover:bg-slate-50/50 transition-all duration-500 cursor-crosshair overflow-hidden group/item shadow-sm">
+                    
+                    <!-- Core Intensity Glow - Light Friendly -->
+                    <div class="absolute inset-0 blur-[60px] opacity-10 transition-all group-hover/item:opacity-30"
+                         [ngClass]="getGlowClass(zone.intensity)"></div>
+
+                    <!-- Zone Identifier -->
+                    <div class="absolute top-6 left-6 text-[10px] font-black uppercase tracking-widest text-slate-300 group-hover/item:text-orient-yellow transition-all">
+                        Node:0{{ zone.id }}
+                    </div>
+
+                    <!-- High-Vis Hotspot Indicator -->
+                    <div class="relative w-24 h-24 rounded-[32px] flex flex-col items-center justify-center shadow-xl border border-white/80 group-hover/item:scale-110 group-hover/item:rotate-3 transition-all duration-700 bg-white/40 backdrop-blur-md"
+                         [ngClass]="getIntensityClass(zone.intensity)">
+                        <span class="text-3xl font-black text-slate-800">{{ zone.id }}</span>
+                        <!-- Harmonic Pulse Rings -->
+                        <div class="absolute inset-0 rounded-[32px] animate-ping opacity-10 bg-inherit ring-4 ring-inherit"></div>
+                    </div>
+
+                    <div class="absolute bottom-6 font-black text-[9px] uppercase tracking-widest text-slate-400 opacity-0 group-hover/item:opacity-100 transition-all transform translate-y-2 group-hover/item:translate-y-0">
+                        {{ zone.name }}
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Intelligence Hub -->
+        <div class="space-y-8">
+            <!-- Node Detail Analysis -->
+            <div class="p-10 glass-panel bg-white shadow-xl relative overflow-hidden h-[340px] flex flex-col items-center justify-center text-center border-t-[8px] border-t-orient-yellow">
+                <div *ngIf="!selectedZone">
+                    <div class="w-16 h-16 bg-slate-50 rounded-2xl mx-auto mb-6 flex items-center justify-center border border-slate-100 animate-bounce">
+                        <svg xmlns="http://www.w3.org/http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-slate-300"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                    </div>
+                    <p class="text-slate-400 font-black text-[10px] uppercase tracking-[0.2em]">Synchronize with node</p>
+                </div>
+                <div *ngIf="selectedZone" class="animate-fade-in w-full">
+                    <div class="text-[10px] text-orient-yellow font-black uppercase tracking-[0.3em] mb-4">Node Profile Analysis</div>
+                    <h4 class="text-4xl font-black text-slate-900 mb-8 tracking-tighter">{{ selectedZone.name }}</h4>
+                    <div class="inline-block px-10 py-6 rounded-[32px] bg-slate-50 border border-slate-100 shadow-inner">
+                        <div class="text-6xl font-black text-slate-900 leading-none">{{ selectedZone.visits }}</div>
+                        <p class="text-[10px] text-slate-400 mt-3 font-black uppercase tracking-widest">Total Validated Hits</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Precision Distribution -->
+            <div class="p-8 glass-panel bg-white shadow-xl">
+                <div class="flex items-center gap-4 mb-10">
+                    <div class="w-10 h-10 rounded-2xl bg-orient-yellow flex items-center justify-center shadow-lg shadow-orient-yellow/20">
+                        <svg xmlns="http://www.w3.org/http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+                    </div>
+                    <div>
+                        <span class="font-black text-[11px] uppercase tracking-[0.2em] text-slate-900">Intensity Metrics</span>
+                        <p class="text-[8px] text-slate-400 font-bold uppercase tracking-widest">Global Density Ranked</p>
+                    </div>
+                </div>
+                <div class="space-y-6">
+                    <div *ngFor="let zone of zones.slice(0, 5); let i = index" class="flex items-center justify-between group cursor-pointer p-2 hover:bg-slate-50 rounded-xl transition-all">
+                        <div class="flex items-center gap-5">
+                            <span class="text-[10px] font-black text-slate-300">#{{ i+1 }}</span>
+                            <span class="text-sm font-bold text-slate-600 group-hover:text-orient-yellow transition-colors">{{ zone.name }}</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-16 h-2 bg-slate-100 rounded-full overflow-hidden shadow-inner">
+                                <div [style.width.%]="zone.intensity" class="h-full bg-orient-yellow shadow-sm"></div>
+                            </div>
+                            <span class="text-[10px] font-black text-slate-900">{{ (zone.intensity | number:'1.0-0') || 0 }}%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

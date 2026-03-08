@@ -126,22 +126,39 @@ def analyze_sentiment(frame, bbox):
 # ==========================================
 def sync_to_db(tracker_id, zone_name, start_time, end_time, dwell_seconds, score, label):
     """
-    Saves the computed session into the PostgreSQL database.
+    Saves or updates the computed session into the PostgreSQL database.
     """
+    tracker_id = int(tracker_id)
+    if score is not None:
+        score = float(score)
     db = SessionLocal()
     try:
-        session_record = VisitorSession(
-            visitor_id=tracker_id,
-            zone=zone_name,
-            start_time=start_time,
-            end_time=end_time,
-            dwell_time_seconds=dwell_seconds,
-            sentiment_score=score,
-            sentiment_label=label
-        )
-        db.add(session_record)
+        session_record = db.query(VisitorSession).filter(
+            VisitorSession.visitor_id == tracker_id,
+            VisitorSession.zone == zone_name,
+            VisitorSession.start_time == start_time
+        ).first()
+        
+        if not session_record:
+            session_record = VisitorSession(
+                visitor_id=tracker_id,
+                zone=zone_name,
+                start_time=start_time,
+                end_time=end_time,
+                dwell_time_seconds=dwell_seconds,
+                sentiment_score=score,
+                sentiment_label=label
+            )
+            db.add(session_record)
+        else:
+            session_record.end_time = end_time
+            session_record.dwell_time_seconds = dwell_seconds
+            if score is not None:
+                session_record.sentiment_score = score
+                session_record.sentiment_label = label
         db.commit()
-    except Exception:
+    except Exception as e:
+        print("DB Sync Error:", e)
         db.rollback()
     finally:
         db.close()
@@ -223,7 +240,13 @@ def process_video_feed(source_path="data/sample_video.mp4", ws_manager=None):
                         session['sentiment_score'] = score
                         session['sentiment_label'] = emo_label
                         session['sentiment_checked'] = True
+                        sync_to_db(tracker_id, session['zone'], session['start_time'], now, dwell_time, score, emo_label)
                         
+                    elif int(dwell_time) > 1:
+                        if 'last_sync' not in session or (now - session['last_sync']).total_seconds() >= 3:
+                            session['last_sync'] = now
+                            sync_to_db(tracker_id, session['zone'], session['start_time'], now, dwell_time, session.get('sentiment_score'), session.get('sentiment_label'))
+                    
                 else:
                     # User left their previous zone; Sync to DB!
                     dwell_seconds = (now - session['start_time']).total_seconds()
@@ -232,12 +255,14 @@ def process_video_feed(source_path="data/sample_video.mp4", ws_manager=None):
                     
                     # Start new zone 
                     if current_zone:
-                        active_visitors[tracker_id] = {'zone': current_zone, 'start_time': now, 'sentiment_checked': False}
+                        active_visitors[tracker_id] = {'zone': current_zone, 'start_time': now, 'sentiment_checked': False, 'last_sync': now}
+                        sync_to_db(tracker_id, current_zone, now, None, 0, None, None)
                     else:
                         del active_visitors[tracker_id]
             else:
                 if current_zone:
-                    active_visitors[tracker_id] = {'zone': current_zone, 'start_time': now, 'sentiment_checked': False}
+                    active_visitors[tracker_id] = {'zone': current_zone, 'start_time': now, 'sentiment_checked': False, 'last_sync': now}
+                    sync_to_db(tracker_id, current_zone, now, None, 0, None, None)
 
             labels.append(label_text)
 

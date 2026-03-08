@@ -1,0 +1,33 @@
+/* Maintenance gear rotation */
+.maintenance-gear {
+  animation: gearSpin 8s linear infinite;
+}
+
+@keyframes gearSpin {
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Camera card subtle hover lift */
+.cam-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+/* Scanline effect on active feeds */
+.cam-card:not(.cursor-not-allowed) .aspect-video::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.03) 2px,
+    rgba(0, 0, 0, 0.03) 4px
+  );
+  pointer-events: none;
+  z-index: 2;
+}

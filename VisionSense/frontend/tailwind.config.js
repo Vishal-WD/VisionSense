@@ -6,9 +6,10 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        'orient-orange': '#F26522',
-        'orient-dark': '#1a1a1a',
-        'orient-gray': '#333333',
+        'orient-yellow': '#FFCC00',
+        'orient-green': '#288840',
+        'orient-mustard': '#FED94B',
+        'orient-dark': '#0a0a0a',
       },
       animation: {
         'rolling-bg': 'roll 60s linear infinite',

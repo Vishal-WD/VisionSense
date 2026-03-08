@@ -2,16 +2,33 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --orient-yellow: #C49B00;
+  --orient-green: #288840;
+  --orient-mustard: #0d0d0d;
+  --orient-orange: #F26522;
+  --orient-bg: #fcfdfe;
+  --orient-text: #0f0e0b;
+  --orient-subtext: #64748b;
+  --orient-border: rgba(0, 0, 0, 0.06);
+}
+
 body {
   margin: 0;
   padding: 0;
-  background-color: #0f0f0f;
-  color: #ffffff;
+  background-color: var(--orient-bg);
+  color: var(--orient-text);
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Premium 3D Rolling Wallpaper Effect */
+/* ============================================
+   PREMIUM ANIMATED TILE BACKGROUND SYSTEM
+   Orient Bell Tiles — Yellow / Green / White
+   ============================================ */
+
+/* Base wrapper */
 .bg-3d-wrapper {
   position: fixed;
   top: 0;
@@ -19,50 +36,276 @@ body {
   width: 100vw;
   height: 100vh;
   z-index: -1;
-  perspective: 1000px;
+  perspective: 1200px;
   overflow: hidden;
-  background: radial-gradient(circle at center, #1a1a1a 0%, #000000 100%);
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(196, 155, 0, 0.04) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(40, 136, 64, 0.04) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 80%, rgba(196, 155, 0, 0.03) 0%, transparent 50%),
+    linear-gradient(135deg, #ffffff 0%, #f8faf8 25%, #fefdf5 50%, #f5f8f5 75%, #ffffff 100%);
+  animation: bgShift 20s ease-in-out infinite alternate;
 }
 
+@keyframes bgShift {
+  0%   { background-position: 0% 0%, 100% 0%, 50% 100%, 0% 0%; }
+  50%  { background-position: 30% 30%, 70% 50%, 50% 50%, 0% 0%; }
+  100% { background-position: 0% 50%, 100% 30%, 80% 20%, 0% 0%; }
+}
+
+/* Layer 1 — 3D Perspective Rolling Tile Grid */
 .bg-rolling-tiles {
   position: absolute;
   top: 0;
   left: -20%;
   width: 140%;
-  height: 200%;
-  /* We use a CSS pattern as placeholder for high-quality tile images */
-  background-image: 
-    linear-gradient(rgba(242, 101, 34, 0.1) 2px, transparent 2px),
-    linear-gradient(90deg, rgba(242, 101, 34, 0.1) 2px, transparent 2px),
-    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-  background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
-  background-position: -2px -2px, -2px -2px, -1px -1px, -1px -1px;
-  
-  /* Apply the 3D tilt and rolling animation */
+  height: 300%;
+  background-image:
+    /* Major grid in green */
+    linear-gradient(rgba(40, 136, 64, 0.08) 2px, transparent 2px),
+    linear-gradient(90deg, rgba(40, 136, 64, 0.08) 2px, transparent 2px),
+    /* Minor grid in gold */
+    linear-gradient(rgba(196, 155, 0, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(196, 155, 0, 0.06) 1px, transparent 1px),
+    /* Micro detail grid */
+    linear-gradient(rgba(40, 136, 64, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(40, 136, 64, 0.03) 1px, transparent 1px);
+  background-size:
+    120px 120px, 120px 120px,
+    40px 40px, 40px 40px,
+    10px 10px, 10px 10px;
   transform: rotateX(60deg) translateY(0);
   transform-origin: top center;
   animation: roll 30s linear infinite;
-  opacity: 0.6;
+  opacity: 1;
 }
 
-/* Add a dark fade at the top and bottom to make the UI readable */
+@keyframes roll {
+  0%   { transform: rotateX(60deg) translateY(0); }
+  100% { transform: rotateX(60deg) translateY(-360px); }
+}
+
+/* Layer 2 — Floating Tile Shapes */
 .bg-vignette {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(180deg, rgba(15,15,15,1) 0%, rgba(15,15,15,0) 20%, rgba(15,15,15,0) 80%, rgba(15,15,15,1) 100%);
   z-index: 0;
+  overflow: hidden;
+  background: radial-gradient(circle at center, transparent 0%, rgba(255, 255, 255, 0.6) 100%);
 }
 
-/* Premium Glassmorphism for Dashboard Cards */
+.bg-vignette::before,
+.bg-vignette::after {
+  content: '';
+  position: absolute;
+  border-radius: 18px;
+  opacity: 0;
+  animation-fill-mode: both;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+/* Floating diamond tile 1 */
+.bg-vignette::before {
+  width: 60px;
+  height: 60px;
+  top: 15%;
+  left: 10%;
+  background: linear-gradient(135deg, rgba(196, 155, 0, 0.12), rgba(40, 136, 64, 0.08));
+  border: 1px solid rgba(196, 155, 0, 0.15);
+  transform: rotate(45deg);
+  animation: floatTile1 18s ease-in-out infinite;
+}
+
+/* Floating diamond tile 2 */
+.bg-vignette::after {
+  width: 45px;
+  height: 45px;
+  top: 60%;
+  right: 15%;
+  left: auto;
+  background: linear-gradient(135deg, rgba(40, 136, 64, 0.1), rgba(196, 155, 0, 0.06));
+  border: 1px solid rgba(40, 136, 64, 0.12);
+  transform: rotate(45deg);
+  animation: floatTile2 22s ease-in-out infinite;
+}
+
+@keyframes floatTile1 {
+  0%, 100% { transform: rotate(45deg) translate(0, 0) scale(1); opacity: 0.5; }
+  25%      { transform: rotate(55deg) translate(30px, -40px) scale(1.1); opacity: 0.8; }
+  50%      { transform: rotate(45deg) translate(60px, -20px) scale(0.9); opacity: 0.6; }
+  75%      { transform: rotate(35deg) translate(20px, 20px) scale(1.15); opacity: 0.7; }
+}
+
+@keyframes floatTile2 {
+  0%, 100% { transform: rotate(45deg) translate(0, 0) scale(1); opacity: 0.4; }
+  30%      { transform: rotate(38deg) translate(-40px, 30px) scale(1.2); opacity: 0.7; }
+  60%      { transform: rotate(52deg) translate(-20px, -50px) scale(0.85); opacity: 0.55; }
+  80%      { transform: rotate(45deg) translate(15px, -10px) scale(1.05); opacity: 0.65; }
+}
+
+/* Layer 3 — Extra floating tile shapes via bg-3d-wrapper pseudo-elements */
+.bg-3d-wrapper::before,
+.bg-3d-wrapper::after {
+  content: '';
+  position: absolute;
+  border-radius: 24px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Large slow-moving tile */
+.bg-3d-wrapper::before {
+  width: 100px;
+  height: 100px;
+  bottom: 20%;
+  left: 5%;
+  background: linear-gradient(135deg, rgba(40, 136, 64, 0.06), rgba(196, 155, 0, 0.04));
+  border: 1.5px solid rgba(40, 136, 64, 0.08);
+  transform: rotate(15deg);
+  animation: floatTile3 28s ease-in-out infinite;
+}
+
+/* Small accent tile */
+.bg-3d-wrapper::after {
+  width: 35px;
+  height: 35px;
+  top: 25%;
+  right: 8%;
+  background: linear-gradient(135deg, rgba(196, 155, 0, 0.15), rgba(196, 155, 0, 0.05));
+  border: 1px solid rgba(196, 155, 0, 0.2);
+  transform: rotate(45deg);
+  animation: floatTile4 15s ease-in-out infinite;
+}
+
+@keyframes floatTile3 {
+  0%, 100% { transform: rotate(15deg) translateY(0) scale(1); opacity: 0.3; }
+  33%      { transform: rotate(25deg) translateY(-60px) scale(1.05); opacity: 0.5; }
+  66%      { transform: rotate(10deg) translateY(-30px) scale(0.95); opacity: 0.4; }
+}
+
+@keyframes floatTile4 {
+  0%, 100% { transform: rotate(45deg) translate(0, 0); opacity: 0.4; }
+  50%      { transform: rotate(60deg) translate(-25px, 35px); opacity: 0.75; }
+}
+
+/* Layer 4 — Diagonal Shimmer Sweep */
+.bg-rolling-tiles::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    105deg,
+    transparent 40%,
+    rgba(196, 155, 0, 0.05) 45%,
+    rgba(255, 255, 255, 0.15) 50%,
+    rgba(40, 136, 64, 0.05) 55%,
+    transparent 60%
+  );
+  animation: shimmer 12s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0%   { left: -100%; }
+  100% { left: 200%; }
+}
+
+/* Layer 5 — Corner accent glows */
+.bg-vignette {
+  background:
+    radial-gradient(ellipse at 0% 0%, rgba(40, 136, 64, 0.06) 0%, transparent 40%),
+    radial-gradient(ellipse at 100% 100%, rgba(196, 155, 0, 0.06) 0%, transparent 40%),
+    radial-gradient(circle at center, transparent 0%, rgba(255, 255, 255, 0.5) 100%);
+}
+
+/* Utility animation classes used in templates */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.5s ease-out both;
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(24px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.animate-slide-up {
+  animation: slide-up 0.4s ease-out both;
+}
+
+/* Premium Light Glassmorphism */
 .glass-panel {
-  background: rgba(30, 30, 30, 0.4);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
-  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow:
+    0 10px 15px -3px rgba(0, 0, 0, 0.05),
+    0 4px 6px -4px rgba(0, 0, 0, 0.05),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.4);
+  border-radius: 24px;
+}
+
+/* Custom Light Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f8fafc;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--orient-yellow);
+}
+
+/* Utility classes for Orientbell palette */
+.text-orient-yellow {
+  color: var(--orient-yellow);
+}
+
+.text-orient-green {
+  color: var(--orient-green);
+}
+
+.bg-orient-yellow {
+  background-color: var(--orient-yellow);
+}
+
+.bg-orient-green {
+  background-color: var(--orient-green);
+}
+
+.border-orient-yellow {
+  border-color: var(--orient-yellow);
+}
+
+.border-orient-green {
+  border-color: var(--orient-green);
+}
+
+.text-orient-orange {
+  color: var(--orient-orange);
+}
+
+.bg-orient-orange {
+  background-color: var(--orient-orange);
+}
+
+.border-orient-orange {
+  border-color: var(--orient-orange);
 }

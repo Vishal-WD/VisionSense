@@ -1,0 +1,48 @@
+<div class="space-y-8 animate-fade-in p-2">
+    <div>
+        <h1 class="text-4xl font-extrabold tracking-tight">Product <span class="text-orient-yellow">Insights</span></h1>
+        <p class="text-slate-500 font-medium mt-1">AI-driven sentiment analysis and engagement indices by collection</p>
+    </div>
+
+    <div class="grid grid-cols-1 gap-8">
+        <!-- Sentiment/Interest Chart -->
+        <div class="glass-panel p-8">
+            <div class="flex items-center justify-between mb-10">
+                <div class="flex items-center gap-3">
+                    <div class="w-2 h-8 bg-orient-yellow rounded-full"></div>
+                    <h3 class="text-xl font-bold text-slate-800">Zonal Interest Index</h3>
+                </div>
+                <div class="text-[10px] font-black uppercase tracking-widest text-orient-yellow bg-orient-yellow/10 px-3 py-1 rounded-full">
+                    Real-time Analysis Active
+                </div>
+            </div>
+            
+            <div class="h-[480px]">
+                <canvas baseChart 
+                    [data]="chartData" 
+                    [options]="chartOptions" 
+                    [type]="chartType">
+                </canvas>
+            </div>
+            
+            <div class="mt-8 pt-8 border-t border-slate-100 grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="p-4 bg-slate-50 rounded-xl border border-slate-100">
+                    <p class="text-[9px] text-slate-500 uppercase tracking-widest font-black mb-1">Top Performer</p>
+                    <p class="text-lg font-bold text-orient-yellow">Living Tiles</p>
+                </div>
+                <div class="p-4 bg-slate-50 rounded-xl border border-slate-100">
+                    <p class="text-[9px] text-slate-500 uppercase tracking-widest font-black mb-1">Avg. Sentiment</p>
+                    <p class="text-lg font-bold text-slate-800">Positive (88%)</p>
+                </div>
+                <div class="p-4 bg-slate-50 rounded-xl border border-slate-100">
+                    <p class="text-[9px] text-slate-500 uppercase tracking-widest font-black mb-1">Conversion Potential</p>
+                    <p class="text-lg font-bold text-orient-green">High</p>
+                </div>
+                <div class="p-4 bg-slate-50 rounded-xl border border-slate-100">
+                    <p class="text-[9px] text-slate-500 uppercase tracking-widest font-black mb-1">Sample Size</p>
+                    <p class="text-lg font-bold text-slate-600">124 Ppl</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

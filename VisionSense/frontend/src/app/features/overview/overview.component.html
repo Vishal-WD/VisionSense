@@ -1,0 +1,193 @@
+<div class="space-y-8 animate-fade-in p-2">
+    <div class="flex items-center justify-between">
+        <div>
+            <h1 class="text-4xl font-extrabold tracking-tight text-slate-900">Dashboard</h1>
+            <p class="text-slate-500 font-medium mt-1">Real-time system intelligence and hardware status</p>
+        </div>
+        <div class="flex items-center gap-2 px-4 py-2 bg-white rounded-full border border-slate-200 shadow-sm">
+            <span class="w-2.5 h-2.5 rounded-full bg-green-500 animate-pulse"></span>
+            <span class="text-[10px] font-black uppercase tracking-widest text-slate-600">Live Optimization Active</span>
+        </div>
+    </div>
+
+    <!-- Header Stats -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="glass-panel p-8 group hover:shadow-xl transition-all duration-500">
+            <div class="flex items-center gap-6">
+                <div class="w-16 h-16 rounded-2xl bg-green-50 flex items-center justify-center text-green-600 border border-green-100 group-hover:scale-110 transition-transform">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                </div>
+                <div>
+                    <h3 class="text-3xl font-black text-slate-900 leading-none">Operational</h3>
+                    <p class="text-[10px] text-green-600 font-black uppercase tracking-[0.2em] mt-2">All Nodes Synchronized</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-panel p-8 group hover:shadow-xl transition-all duration-500">
+            <div class="flex items-center gap-6">
+                <div class="w-16 h-16 rounded-2xl bg-amber-50 flex items-center justify-center text-orient-yellow border border-amber-100 group-hover:scale-110 transition-transform">
+                    <svg xmlns="http://www.w3.org/http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </div>
+                <div class="flex-1">
+                    <h3 class="text-3xl font-black text-slate-900 leading-none">{{ summary.active_now }}</h3>
+                    <p class="text-[10px] text-slate-500 font-black uppercase tracking-[0.2em] mt-2">Active Visitors</p>
+                    <div class="mt-4 w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+                        <div class="bg-orient-yellow h-full transition-all duration-1000" [style.width.%]="(summary.active_now / 20) * 100"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-panel p-8 group hover:shadow-xl transition-all duration-500">
+            <div class="flex items-center gap-6">
+                <div class="w-16 h-16 rounded-2xl bg-purple-50 flex items-center justify-center text-purple-600 border border-purple-100 group-hover:scale-110 transition-transform">
+                    <svg xmlns="http://www.w3.org/http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+                </div>
+                <div class="flex-1">
+                    <h3 class="text-3xl font-black text-slate-900 leading-none">{{ stats.accuracy }}</h3>
+                    <p class="text-[10px] text-slate-500 font-black uppercase tracking-[0.2em] mt-2">Model Confidence</p>
+                    <div class="mt-4 w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+                        <div class="bg-purple-600 h-full w-[98.5%] shadow-sm shadow-purple-200"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        
+        <!-- Activity Stream -->
+        <div class="glass-panel p-10">
+            <div class="flex items-center justify-between mb-10">
+                <div class="flex items-center gap-4">
+                    <div class="w-1 h-8 bg-orient-yellow rounded-full"></div>
+                    <h3 class="text-2xl font-black text-slate-900">Activity Stream</h3>
+                </div>
+                <button class="text-[10px] font-black uppercase tracking-widest text-slate-400 hover:text-orient-yellow transition-colors">View All</button>
+            </div>
+            <div class="space-y-6">
+                <div *ngFor="let item of recentActivity" class="group p-5 bg-slate-50/50 border border-slate-100 rounded-2xl flex items-center gap-5 hover:bg-white hover:shadow-md transition-all cursor-pointer">
+                    <div class="w-12 h-12 rounded-xl flex items-center justify-center border shadow-sm group-hover:scale-110 transition-transform"
+                        [ngClass]="{
+                            'bg-purple-50 text-purple-600 border-purple-100': item.type === 'visitor',
+                            'bg-amber-50 text-orient-yellow border-amber-100': item.type === 'alert',
+                            'bg-green-50 text-green-600 border-green-100': item.type === 'system'
+                        }">
+                        <svg *ngIf="item.icon === 'user'" xmlns="http://www.w3.org/http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        <svg *ngIf="item.icon === 'alert'" xmlns="http://www.w3.org/http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                        <svg *ngIf="item.icon === 'check'" xmlns="http://www.w3.org/http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-sm font-bold text-slate-800 leading-snug">{{ item.message }}</p>
+                        <p class="text-[10px] text-slate-400 mt-1.5 font-bold uppercase tracking-widest">{{ item.time }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Node Status Tracking -->
+        <div class="glass-panel p-10">
+            <div class="flex items-center justify-between mb-10">
+                <div class="flex items-center gap-4">
+                    <div class="w-1 h-8 bg-orient-green rounded-full"></div>
+                    <h3 class="text-2xl font-black text-slate-900">Node Cluster</h3>
+                </div>
+                <div class="text-[10px] font-black uppercase tracking-widest text-slate-400">Total: {{ cameras.length }}</div>
+            </div>
+            <div class="space-y-6">
+                <div *ngFor="let cam of cameras" 
+                    (click)="openLiveFeed(cam)"
+                    class="p-6 border border-slate-100 rounded-3xl transition-all hover:bg-slate-50/80 hover:shadow-sm"
+                    [ngClass]="{
+                        'border-l-[6px] border-l-green-500 cursor-pointer hover:border-l-orient-yellow': cam.status === 'Online',
+                        'border-l-[6px] border-l-amber-500 cursor-not-allowed opacity-60': cam.status === 'Maintenance'
+                    }">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="font-black text-slate-800 tracking-tight">{{ cam.name }}</span>
+                        <span class="text-[8px] font-black px-3 py-1 rounded-full uppercase tracking-widest shadow-sm"
+                            [ngClass]="cam.status === 'Online' ? 'bg-green-100 text-green-700' : 'bg-amber-100 text-amber-700'">
+                            {{ cam.status }}
+                        </span>
+                    </div>
+                    <div class="flex gap-8 text-[11px] font-bold text-slate-400">
+                        <span class="flex items-center gap-2"><strong class="text-slate-600 uppercase tracking-widest text-[9px]">Frame Latency:</strong> {{ cam.fps }}ms</span>
+                        <span class="flex items-center gap-2"><strong class="text-slate-600 uppercase tracking-widest text-[9px]">Live Objects:</strong> {{ cam.detections }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Live Feed Full Screen Modal -->
+    <div *ngIf="isLiveModalOpen" class="fixed inset-0 z-50 flex items-center justify-center bg-orient-dark/80 backdrop-blur-xl animate-fade-in">
+        
+        <!-- Modal Content Container -->
+        <div class="w-[90vw] h-[85vh] bg-white rounded-[32px] shadow-2xl overflow-hidden flex flex-col relative animate-slide-up border border-slate-200">
+            
+            <!-- Modal Header -->
+            <div class="px-8 py-6 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-orient-yellow flex items-center justify-center shadow-lg shadow-orient-yellow/20">
+                        <svg xmlns="http://www.w3.org/http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><path d="m8 13 4 4 4-4"/><path d="M12 11v6"/></svg>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-black text-slate-900 tracking-tight">{{ selectedCamera?.name }} <span class="text-orient-yellow">Live Uplink</span></h2>
+                        <div class="flex items-center gap-2 mt-1">
+                            <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                            <span class="text-[10px] font-black uppercase tracking-widest text-slate-400">Streaming at {{ selectedCamera?.fps }} FPS</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Close Button -->
+                <button (click)="closeLiveFeed()" class="p-4 bg-white hover:bg-red-50 text-slate-400 hover:text-red-500 rounded-2xl border border-slate-200 hover:border-red-200 transition-all group">
+                    <svg class="group-hover:rotate-90 transition-transform" xmlns="http://www.w3.org/http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+
+            <!-- Modal Body (Split Layout) -->
+            <div class="flex-1 flex overflow-hidden">
+                <!-- Video Section (Takes 70%) -->
+                <div class="w-[70%] bg-black relative border-r border-slate-200 flex items-center justify-center">
+                    <app-live-view class="w-full h-full"></app-live-view>
+                </div>
+                
+                <!-- Active Telemetry Details (Takes 30%) -->
+                <div class="w-[30%] bg-slate-50 p-8 overflow-y-auto no-scrollbar space-y-8">
+                    
+                    <div>
+                        <h4 class="text-[10px] font-black uppercase tracking-[0.25em] text-slate-400 mb-4">DeepFace Engine</h4>
+                        <div class="glass-panel p-6 bg-white border border-slate-200 rounded-[24px]">
+                            <p class="text-sm font-bold text-slate-600 leading-snug">
+                                Facial geometry and expression analysis is actively tracking in <strong class="text-orient-green">Real-Time</strong>. Sentiment labels are injected upon passing the initial 5-second dwell threshold.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="text-[10px] font-black uppercase tracking-[0.25em] text-slate-400 mb-4">Node Telemetry</h4>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between p-4 bg-white rounded-2xl border border-slate-100">
+                                <span class="text-xs font-bold text-slate-500">Node ID</span>
+                                <span class="font-mono text-sm font-black text-slate-800">CCTV-{{ selectedCamera?.name.substring(0,3).toUpperCase() }}-4X</span>
+                            </div>
+                            <div class="flex items-center justify-between p-4 bg-white rounded-2xl border border-slate-100">
+                                <span class="text-xs font-bold text-slate-500">Live Objects Map</span>
+                                <span class="font-mono text-sm font-black text-slate-800">{{ selectedCamera?.detections }} detected</span>
+                            </div>
+                            <div class="flex items-center justify-between p-4 bg-white rounded-2xl border border-slate-100">
+                                <span class="text-xs font-bold text-slate-500">Model Deployment</span>
+                                <span class="font-mono text-sm font-black text-slate-800">YOLOv11 Nano</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

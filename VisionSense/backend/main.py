@@ -5,6 +5,7 @@ from sqlalchemy import func
 from pydantic import BaseModel
 import asyncio
 import threading
+from datetime import datetime, timedelta
 
 import cv2
 import base64
@@ -44,15 +45,46 @@ async def on_startup():
 def get_dashboard_summary(db: Session = Depends(get_db)):
     """Returns top-level KPIs for the Dashboard Header."""
     total_visitors = db.query(func.count(func.distinct(VisitorSession.visitor_id))).scalar() or 0
-    avg_dwell_time = db.query(func.avg(VisitorSession.dwell_time_seconds)).scalar() or 0.0
+    avg_dwell_time = db.query(func.avg(VisitorSession.dwell_time_seconds)).filter(VisitorSession.dwell_time_seconds > 0).scalar() or 0.0
+    
+    active_now = db.query(func.count(func.distinct(VisitorSession.visitor_id))).filter(
+        (VisitorSession.end_time == None) | (VisitorSession.end_time >= datetime.utcnow() - timedelta(seconds=10))
+    ).scalar() or 0
+    
     return {
         "total_visitors": total_visitors,
-        "average_dwell_time_seconds": round(avg_dwell_time, 2)
+        "average_dwell_time_seconds": round(avg_dwell_time, 2),
+        "active_now": active_now,
+        "peak_hour": "Current" 
     }
+
+@app.get("/api/analytics/traffic-history")
+def get_traffic_history(db: Session = Depends(get_db)):
+    """Returns visitor counts grouped by hour for the line chart."""
+    # Grouping by hour of start_time
+    results = db.query(
+        func.extract('hour', VisitorSession.start_time).label('hour'),
+        func.count(VisitorSession.id).label('count')
+    ).group_by('hour').order_by('hour').all()
+    
+    # Format for chart (labels and data)
+    labels = [f"{int(r[0])}:00" for r in results]
+    data = [r[1] for r in results]
+    return {"labels": labels, "data": data}
+
+@app.get("/api/analytics/zone-engagement")
+def get_zone_engagement(db: Session = Depends(get_db)):
+    """Returns average dwell time per zone for the engagement bar chart."""
+    results = db.query(
+        VisitorSession.zone,
+        func.avg(VisitorSession.dwell_time_seconds).label('avg_dwell')
+    ).group_by(VisitorSession.zone).all()
+    
+    return [{"zone": r[0].replace('_', ' '), "avg_dwell": round(r[1], 1)} for r in results]
 
 @app.get("/api/analytics/zone-popularity")
 def get_zone_popularity(db: Session = Depends(get_db)):
-    """Returns the total number of visits per Zone to power the Bar Chart / Heatmap."""
+    """Returns the total number of visits per Zone."""
     results = db.query(
         VisitorSession.zone, 
         func.count(VisitorSession.id).label('visit_count')
@@ -69,6 +101,20 @@ def get_sentiment_trends(db: Session = Depends(get_db)):
     ).filter(VisitorSession.sentiment_score != None).group_by(VisitorSession.zone).all()
     
     return [{"zone": r[0], "average_interest": round(r[1], 2)} for r in results]
+
+@app.get("/api/analytics/raw-data")
+def get_raw_data(db: Session = Depends(get_db)):
+    """Returns the most recent 100 sessions for the Reports table."""
+    sessions = db.query(VisitorSession).order_by(VisitorSession.start_time.desc()).limit(100).all()
+    return [{
+        "id": s.id,
+        "visitor_id": s.visitor_id,
+        "zone": s.zone,
+        "start_time": s.start_time.isoformat(),
+        "dwell_time": s.dwell_time_seconds,
+        "sentiment": s.sentiment_label,
+        "score": s.sentiment_score
+    } for s in sessions]
 
 
 # --- WebSocket for Live Video Feed (Future Feature Stub) ---
